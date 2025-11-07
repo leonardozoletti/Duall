@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Funcionários</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1f3a 0%, #0f1729 100%);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4a5a8a;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #2c3e6f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #3d5080;
+        }
+
+        .alert-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: red;
+            z-index: 9999;
+            animation: flashAlert 0.5s infinite;
+        }
+
+        .alert-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .alert-content h1 {
+            font-size: 80px;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            animation: shake 0.5s infinite;
+        }
+
+        .alert-content p {
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        @keyframes flashAlert {
+            0%, 100% { background: red; }
+            50% { background: #cc0000; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        .warning-icon {
+            font-size: 150px;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Estagiários</h1>
+        <p>Por favor, insira seu nome para registrar sua presença no sistema.</p>
+        <input type="text" id="nomeInput" placeholder="Digite seu nome completo">
+        <button onclick="registrar()">Confirmar Registro</button>
+    </div>
+
+    <div class="alert-screen" id="alertScreen">
+        <div class="alert-content">
+            <div class="warning-icon">⚠️</div>
+            <h1>ATENÇÃO <span id="nomeAlert"></span>!</h1>
+            <p>LAVE A CAFETEIRA DIREITO!</p>
+            <p style="font-size: 30px; margin-top: 20px;">🚨 ISSO É UMA ORDEM! 🚨</p>
+        </div>
+    </div>
+
+    <audio id="alertSound" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==" type="audio/wav">
+    </audio>
+
+    <script>
+        function registrar() {
+            const nome = document.getElementById('nomeInput').value.trim();
+            
+            if (nome === '') {
+                alert('Por favor, insira seu nome!');
+                return;
+            }
+
+            // Esconde o formulário
+            document.querySelector('.container').style.display = 'none';
+            
+            // Mostra o alerta
+            document.getElementById('alertScreen').style.display = 'block';
+            document.getElementById('nomeAlert').textContent = nome.toUpperCase();
+            
+            // Toca o som de alerta
+            const audio = document.getElementById('alertSound');
+            audio.volume = 0.7;
+            audio.play();
+
+            // Vibra o dispositivo se disponível
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 200]);
+            }
+        }
+
+        // Permite enviar com Enter
+        document.getElementById('nomeInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                registrar();
+            }
+        });
+    </script>
+</body>
+</html>
